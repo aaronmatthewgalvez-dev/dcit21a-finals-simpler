@@ -1,0 +1,360 @@
+/* Simple CSS for First Year Project */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f0f0f0;
+    height: 100%;
+    overflow: hidden;
+    /* Prevent body scroll */
+}
+
+html {
+    height: 100%;
+}
+
+/* Login Page */
+.container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.login-box {
+    background-color: white;
+    padding: 30px;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.login-box h1 {
+    color: #2e7d32;
+    margin-bottom: 10px;
+}
+
+.login-box h2 {
+    font-size: 18px;
+    margin-top: 20px;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.login-box p {
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.error {
+    background-color: #ffebee;
+    color: #c62828;
+    padding: 10px;
+    border-radius: 4px;
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #333;
+    font-weight: bold;
+}
+
+input[type="email"],
+input[type="password"],
+input[type="text"],
+textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background-color: #2e7d32;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #1b5e20;
+}
+
+.guest-section {
+    text-align: center;
+    margin-top: 20px;
+}
+
+.guest-link {
+    display: inline-block;
+    color: #2e7d32;
+    text-decoration: none;
+    padding: 10px 20px;
+    border: 1px solid #2e7d32;
+    border-radius: 4px;
+}
+
+.guest-link:hover {
+    background-color: #e8f5e9;
+}
+
+/* Main Page Header */
+.header {
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(5px);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 2px solid #2e7d32;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 100;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.header h1 {
+    color: #2e7d32;
+    font-size: 24px;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.role-badge {
+    background-color: #2e7d32;
+    color: white;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 14px;
+}
+
+.logout-btn {
+    color: #d32f2f;
+    text-decoration: none;
+    padding: 8px 15px;
+    border: 1px solid #d32f2f;
+    border-radius: 4px;
+}
+
+.logout-btn:hover {
+    background-color: #ffebee;
+}
+
+/* Main Content */
+.main-content {
+    padding: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.admin-controls {
+    background-color: white;
+    padding: 15px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    margin-bottom: 0;
+}
+
+.admin-controls h3 {
+    margin-bottom: 10px;
+    color: #333;
+}
+
+.btn {
+    background-color: #2e7d32;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: #1b5e20;
+}
+
+.btn-cancel {
+    background-color: #757575;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.btn-cancel:hover {
+    background-color: #616161;
+}
+
+.btn-delete {
+    background-color: #d32f2f;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+.btn-delete:hover {
+    background-color: #b71c1c;
+}
+
+/* Map Container */
+.map-container {
+    background-color: #e0e0e0;
+    padding: 0;
+    border-radius: 0;
+    box-shadow: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1;
+    overflow: auto;
+    /* Allow scrolling if map is larger than screen */
+    display: block;
+    /* Remove grid to allow simple overflow */
+}
+
+#campus-map {
+    display: block;
+    width: auto;
+    height: auto;
+    min-width: 100%;
+    min-height: 100%;
+    max-width: none;
+    /* Remove limit */
+}
+
+#pins-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+
+/* Map Pins */
+.pin {
+    position: absolute;
+    width: 30px;
+    height: 30px;
+    background-color: #d32f2f;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    cursor: pointer;
+    pointer-events: auto;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+    /* Offset so the point of the pin is at the coordinates */
+    margin-left: -15px;
+    margin-top: -37px;
+}
+
+.pin:hover {
+    background-color: #b71c1c;
+}
+
+.pin::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background-color: white;
+    border-radius: 50%;
+    top: 9px;
+    left: 9px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 200;
+    /* Ensure modal is on top of everything */
+}
+
+.modal-content {
+    background-color: white;
+    margin: 100px auto;
+    padding: 30px;
+    width: 90%;
+    max-width: 500px;
+    border-radius: 8px;
+    position: relative;
+}
+
+.close {
+    position: absolute;
+    right: 15px;
+    top: 15px;
+    font-size: 28px;
+    font-weight: bold;
+    color: #999;
+    cursor: pointer;
+}
+
+.close:hover {
+    color: #333;
+}
+
+#modal-title {
+    color: #2e7d32;
+    margin-bottom: 20px;
+}
+
+#pin-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 10px;
+}
+
+#pin-description {
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Form in Modal */
+#pin-form label {
+    margin-top: 10px;
+}
+
+#pin-form button {
+    width: auto;
+    margin-top: 15px;
+}
