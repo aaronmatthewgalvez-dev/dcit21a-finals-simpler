@@ -1,146 +1,83 @@
-# CvSU Campus Map - Simplified Iteration
+# CvSU Campus Map - Simpler Version
 
-**A Simpler Version with an Easily Explainable Backend**
+This is a simplified version of the campus map project for DCIT 21A finals. I made the backend simpler so it's easier to explain during presentations.
 
-This is a simplified iteration of the campus map project, specifically designed for **DCIT 21A (Introduction to Computing) finals**. The focus is on creating a **straightforward, easy-to-understand backend** that demonstrates fundamental web development concepts without unnecessary complexity.
+## What's Different?
 
-## Why This Version?
-
-This iteration prioritizes **clarity and explainability** over advanced features. The backend architecture uses simple, well-documented approaches that are:
-- ✅ Easy to explain during presentations
-- ✅ Perfect for understanding core web development concepts
-- ✅ Appropriate for first-year, first-semester students
-- ✅ Built with readable, maintainable code
+I kept the backend really simple on purpose. Instead of using a database, everything just saves to a JSON file. It's way easier to understand and explain how it works.
 
 ## Features
 
-### 🔐 **Basic Login System**
-- Admin authentication with hardcoded credentials
-- Guest access without registration
-- Simple PHP session management
+**Login System**
+- Admin can login (hardcoded credentials)
+- Guests can just click "Continue as Guest"
+- Uses basic PHP sessions
 
-### 🗺️ **Interactive Campus Map**
-- Static map image with clickable location pins
-- Modal dialogs for viewing location details
-- Clean, intuitive interface
+**Interactive Map**
+- Click on the map to add pins (admin only)
+- Click pins to view details
+- Admins can edit/delete pins
+- Guests can only view
 
-### 👨‍💼 **Admin Capabilities**
-- Add new pins by clicking anywhere on the map
-- Edit existing pin information
-- Delete pins from the map
+## Tech Used
 
-### 👥 **Guest Capabilities**
-- View all location pins on the map
-- Read location details and descriptions
-- Read-only access (no modifications)
+- HTML/CSS/JavaScript for the frontend
+- PHP for handling logins and API stuff
+- JSON file for storing pin data (no database needed)
 
-## Technology Stack
+## Login Info
 
-The backend is intentionally simple and uses only fundamental technologies:
-
-- **HTML5** - Semantic structure and forms
-- **CSS3** - Basic styling without advanced features
-- **JavaScript** - DOM manipulation and Fetch API for AJAX
-- **PHP** - Session handling and server-side logic
-- **JSON** - Flat-file data storage (no database complexity)
-
-## Backend Architecture
-
-### Simple & Explainable Design:
-
-```
-Backend Flow:
-1. User Login → PHP validates credentials → Session created
-2. Map Loads → JavaScript fetches pins from JSON via PHP API
-3. User Clicks → JavaScript sends data → PHP saves to JSON file
-4. Data Updates → PHP reads/writes JSON → Returns response
-```
-
-**Why JSON instead of a database?**
-- No SQL complexity to explain
-- Easy to visualize data structure
-- Simple file I/O operations
-- Perfect for learning fundamentals
-
-## Login Credentials
-
-**Admin Access:**
+**Admin:**
 - Email: `admin@cvsu.edu.ph`
 - Password: `admin123`
 
-**Guest Access:**
-- Click "Continue as Guest" button (no credentials needed)
+**Guest:**
+- Just click "Continue as Guest"
+
+## How It Works
+
+The backend is pretty straightforward:
+1. Login page checks credentials with PHP
+2. Map loads and fetches pins from `pins.json`
+3. When you add/edit a pin, JavaScript sends it to PHP
+4. PHP saves it back to the JSON file
+
+I used JSON instead of a database because it's simpler to explain and you can actually see the data in a text file.
 
 ## File Structure
 
 ```
-DCIT 21A Finals - Simple Version/
 ├── index.php           # Login page
-├── login.php           # Authentication handler
-├── logout.php          # Session cleanup
-├── main.php            # Main map interface
+├── login.php           # Handles login
+├── logout.php          # Handles logout
+├── main.php            # Main map page
 ├── css/
-│   └── style.css       # Simple, readable CSS
+│   └── style.css
 ├── js/
-│   └── map.js          # Basic JavaScript logic
-├── api/                # Backend API endpoints
-│   ├── get_pins.php    # Retrieve all pins
-│   ├── save_pin.php    # Create/update pins
-│   └── delete_pin.php  # Remove pins
+│   └── map.js
+├── api/
+│   ├── get_pins.php    # Gets all pins
+│   ├── save_pin.php    # Saves new/edited pins
+│   └── delete_pin.php  # Deletes pins
 ├── data/
-│   └── pins.json       # JSON data storage
+│   └── pins.json       # Where pin data is stored
 └── images/
-    └── campus_map.jpg  # Campus map image
+    └── campus_map.jpg
 ```
 
-## Setup Instructions
+## Setup
 
-1. Ensure you have a PHP-enabled web server (XAMPP, WAMP, or similar)
-2. Copy the `campus_map.jpg` to the `images/` folder
-3. Ensure the `data/` folder has write permissions
-4. Access `index.php` in your browser
-5. Login as admin or continue as guest
+1. Need XAMPP or similar PHP server
+2. Put `campus_map.jpg` in the `images/` folder
+3. Make sure `data/` folder is writable
+4. Open `index.php` in browser
 
-## What Makes the Backend "Easily Explainable"
+## Why This Version?
 
-### ✅ Simple Backend Features:
-- **PHP Sessions** - Basic user state management
-- **JSON Storage** - Human-readable data format
-- **File I/O** - Simple read/write operations
-- **REST-like API** - Clear endpoint purposes
-- **No Database** - Eliminates SQL complexity
-- **Minimal Dependencies** - Only core PHP functions
-
-### ❌ Removed Complex Backend Features:
-- Database connections and queries
-- ORM (Object-Relational Mapping)
-- Advanced authentication (OAuth, JWT)
-- File upload handling
-- Image processing
-- Caching mechanisms
-- Complex routing systems
-
-## Learning Outcomes
-
-This simplified backend demonstrates understanding of:
-
-1. **HTTP Request/Response Cycle** - How browsers communicate with servers
-2. **Session Management** - Maintaining user state across requests
-3. **AJAX/Fetch API** - Asynchronous data exchange
-4. **JSON Format** - Data serialization and deserialization
-5. **File I/O Operations** - Reading and writing data to files
-6. **API Design** - Creating simple, purpose-driven endpoints
-7. **Authentication Basics** - Validating user credentials
-8. **Error Handling** - Basic PHP error responses
-
-## Perfect for Presentations
-
-The simplified backend makes it easy to:
-- Explain how data flows through the application
-- Demonstrate CRUD operations (Create, Read, Update, Delete)
-- Show how frontend and backend communicate
-- Walk through the code line-by-line
-- Answer questions about implementation choices
-
-Good luck with your finals! 🎓
-# DCIT-21A-Finals---Simple-Version--Copy-
+Made it simple enough to actually explain in a presentation without getting confused. Shows I understand the basics like:
+- HTML forms and structure
+- Basic CSS styling
+- JavaScript fetch API
+- PHP sessions
+- JSON data format
+- How frontend and backend communicate
