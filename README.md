@@ -104,3 +104,4 @@ This version demonstrates fundamental web development concepts without overwhelm
 - File I/O operations
 
 Good luck with your finals! 🎓
+# dcit21a-finals-simpler
